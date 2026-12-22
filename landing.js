@@ -7,7 +7,7 @@
  *
  * Eventos: cta_click, login_click, whatsapp_click, play_store_click, rolagem, saida,
  *          plan_cycle_toggle, preco_faixa, planos_detalhes, faq_open,
- *          section_view, demo_tab, demo_video.
+ *          section_view, demo_video.
  * O funil continua no app (tela de cadastro): cadastro_inicio, cadastro_codigo_ok,
  * cadastro_conta_criada e cadastro_igreja_criada (lib/funil.ts no ebdclass-app).
  */
@@ -320,8 +320,7 @@
       // "Até 50 alunos" → "até 50 alunos", ao lado do preço.
       var nome = t.querySelector('.tier-name').textContent.trim();
       if (precoFaixa) precoFaixa.textContent = nome.charAt(0).toLowerCase() + nome.slice(1);
-      var porAluno = (d.mSub || '').replace('≈', 'Cerca de').trim();
-      precoSub.textContent = porAluno + ', somando sede e congregações. No plano anual, R$ ' + d.a + ' por mês.';
+      precoSub.textContent = 'No anual, R$\u00a0' + d.aTotal + ' de uma vez (R$\u00a0' + d.a + ' por mês). O limite soma sede e congregações.';
     };
     botoesFaixa.forEach(function (b, i) {
       b.addEventListener('click', function () {
@@ -350,32 +349,70 @@
     });
   });
 
-  /* ---------- Vídeo da chamada ----------
-   * Só baixa quando aparece na tela (325 KB). Toca sem som, em repetição, enquanto
-   * estiver visível. Com "menos movimento" ou economia de dados, espera o toque no botão. */
+  /* ---------- Capa: a gravação da chamada e o total da secretaria ----------
+   * A gravação (226 KB) só baixa quando aparece na tela. Toca duas vezes, sem som, com
+   * um botão que pausa e repete. Quando o professor salva, a turma sai de "Pendente" e o
+   * total sobe de 16 para 21. Com "menos movimento" ou economia de dados, nada toca
+   * sozinho: a página mostra o total pronto e o botão. */
   var video = doc.getElementById('video-chamada');
   if (video) {
+    var SALVOU = 6.2; // segundo da gravação em que a chamada é salva
     var playBtn = video.parentNode.querySelector('.video-play');
+    var total = doc.getElementById('total');
+    var totalN = doc.getElementById('total-n');
     var economia = !!(navigator.connection && navigator.connection.saveData);
     var carregado = false;
     var contou = false;
+    var voltas = 0;
+    var salvo = null;
+    var mostrarTotal = function (ja) {
+      if (!total || ja === salvo) return;
+      total.classList.toggle('chegou', ja && salvo !== null);
+      salvo = ja;
+      total.classList.toggle('espera', !ja);
+      totalN.textContent = ja ? '21' : '16';
+    };
+    var acompanhar = function () { if (carregado) mostrarTotal(video.ended || video.currentTime >= SALVOU); };
     var tocar = function (modo) {
       if (!carregado) { carregado = true; video.src = video.dataset.src; }
       var p = video.play();
-      if (p && typeof p.catch === 'function') p.catch(function () { if (playBtn) playBtn.hidden = false; });
+      if (p && typeof p.catch === 'function') p.catch(function () { if (video.paused) { botao(); if (!video.currentTime) mostrarTotal(true); } });
       if (!contou) { contou = true; track('demo_video', { modo: modo }); }
     };
-    video.addEventListener('playing', function () { if (playBtn) playBtn.hidden = true; });
-    if (playBtn) playBtn.addEventListener('click', function () { playBtn.hidden = true; tocar('toque'); });
+    // O botão está sempre à vista: pausa enquanto toca, toca quando está parado.
+    var pausado = false;
+    var botao = function () {
+      if (!playBtn) return;
+      playBtn.hidden = false;
+      playBtn.setAttribute('aria-label', video.paused ? (video.ended ? 'Ver a gravação de novo' : 'Assistir à gravação da chamada') : 'Pausar a gravação');
+      playBtn.querySelector('use').setAttribute('href', video.paused ? '#i-play' : '#i-pause');
+      playBtn.classList.toggle('tocando', !video.paused);
+    };
+    video.addEventListener('playing', function () { botao(); acompanhar(); });
+    video.addEventListener('pause', botao);
+    video.addEventListener('timeupdate', acompanhar);
+    video.addEventListener('ended', function () {
+      mostrarTotal(true);
+      botao();
+      if (++voltas < 2) setTimeout(function () { if (!pausado) tocar('auto'); }, 1600);
+    });
+    if (playBtn) playBtn.addEventListener('click', function () {
+      if (!video.paused) { pausado = true; video.pause(); return; }
+      pausado = false;
+      voltas = 1;
+      tocar('toque');
+    });
     if (reduced || economia || !('IntersectionObserver' in w)) {
-      if (playBtn) playBtn.hidden = false;
+      botao();
     } else {
+      // Só começa com o cartão da secretaria à vista: é nele que a chamada chega.
+      if (total) total.classList.add('espera'), totalN.textContent = '16', salvo = false;
       new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
-          if (en.isIntersecting) tocar('auto');
+          if (en.isIntersecting) { if (voltas < 2 && !video.ended && !pausado) tocar('auto'); }
           else if (!video.paused) video.pause();
         });
-      }, { threshold: 0.5 }).observe(video);
+      }, { threshold: 0.6 }).observe(total || video);
     }
   }
 
@@ -417,84 +454,8 @@
     w.addEventListener('scroll', atualizarBarra, { passive: true });
   }
 
-  /* ---------- Demonstração ---------- */
-  // No celular, carrossel de arrastar com pontos; no computador, abas ao lado de uma tela por vez.
-  // (Não chamar a variável de "track": ela apagaria a função track() acima e quebraria os eventos.)
-  var demoTrack = doc.getElementById('demo-track');
-  var demoNav = doc.getElementById('demo-nav');
-  var demoBox = doc.getElementById('demo');
-  var tabsBox = doc.getElementById('demo-tabs');
-  if (demoTrack && demoBox && tabsBox) {
-    var telas = demoTrack.querySelectorAll('.feat');
-    var abas = [];
-    var abrirTela = function (i, foco) {
-      telas.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
-      abas.forEach(function (a, k) { a.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-      if (foco) abas[i].focus();
-    };
-    telas.forEach(function (tela, i) {
-      var b = doc.createElement('button');
-      b.type = 'button';
-      var tag = doc.createElement('small');
-      tag.textContent = tela.querySelector('.feat-tag').textContent;
-      var titulo = doc.createElement('b');
-      titulo.textContent = tela.querySelector('h3').textContent;
-      b.appendChild(tag);
-      b.appendChild(titulo);
-      b.addEventListener('click', function () {
-        abrirTela(i);
-        track('demo_tab', { screen: titulo.textContent });
-      });
-      b.addEventListener('keydown', function (e) {
-        var n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (!n) return;
-        e.preventDefault();
-        abrirTela((i + n + telas.length) % telas.length, true);
-      });
-      tabsBox.appendChild(b);
-      abas.push(b);
-    });
-    tabsBox.hidden = false;
-    demoBox.classList.add('tabs-on');
-    abrirTela(0);
-  }
-  if (demoTrack && demoNav) {
-    var cards = demoTrack.querySelectorAll('.feat');
-    var dotsBox = demoNav.querySelector('.demo-dots');
-    var dots = [];
-    cards.forEach(function (card, i) {
-      var b = doc.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Tela ' + (i + 1) + ' de ' + cards.length + ': ' + card.querySelector('h3').textContent);
-      b.addEventListener('click', function () { demoTrack.scrollTo({ left: card.offsetLeft - demoTrack.offsetLeft - parseFloat(getComputedStyle(demoTrack).scrollPaddingLeft || 0), behavior: 'smooth' }); });
-      dotsBox.appendChild(b);
-      dots.push(b);
-    });
-    var atual = -1;
-    var marcar = function () {
-      var passo = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
-      var i = Math.max(0, Math.min(cards.length - 1, Math.round(demoTrack.scrollLeft / passo)));
-      if (i === atual) return;
-      atual = i;
-      dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-    };
-    demoTrack.addEventListener('scroll', marcar, { passive: true });
-    demoNav.hidden = false;
-    marcar();
-  }
-
-  /* ---------- Entrada suave e visualização de seções ---------- */
+  /* ---------- Visualização de seções ---------- */
   if ('IntersectionObserver' in w) {
-    if (!reduced) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-      doc.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
-    } else {
-      doc.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
-    }
     var seen = {};
     var so = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -503,8 +464,6 @@
       });
     }, { threshold: 0, rootMargin: '-45% 0px -45% 0px' }); // a seção cruza a faixa central da tela
     doc.querySelectorAll('[data-section]').forEach(function (el) { so.observe(el); });
-  } else {
-    doc.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
   }
 
   /* ---------- Até onde a pessoa leu, e por quanto tempo ----------
