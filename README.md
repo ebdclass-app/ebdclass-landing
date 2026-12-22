@@ -43,7 +43,7 @@ O preço continua à vista (é um valor da marca, e o anúncio já diz "a partir
 
 A voz é a das legendas do Instagram (`marketing/artes/legendas.txt` no app): cenas do domingo, perguntas que a secretaria ouve, números concretos. Evite as frases que qualquer pessoa reconhece como texto genérico de site: "num só lugar", "num só painel", "tudo o que você precisa", "muito mais que", "sob controle", "em poucos cliques/toques", "simples e completo", "transforme", "descomplique", "pode confiar", "feito para você". Prefira dizer o que acontece: "Salvou, a secretaria já vê", "A soma fica pronta antes de você sair da igreja".
 
-Regras que valem para a página inteira: um botão verde por tela (Brand Book); a **barra fixa** do celular só aparece depois da capa e some quando outro botão verde, o menu, o aviso de cookies ou o rodapé estão à vista; o **vídeo** só baixa quando aparece na tela e não toca sozinho para quem pediu menos movimento ou economia de dados; o **aviso de cookies** aparece no primeiro movimento de rolagem ou depois de 5 segundos, para a capa ser vista inteira (nada da Meta carrega antes da escolha).
+Regras que valem para a página inteira: um botão verde por tela (Brand Book); a **barra fixa** do celular só aparece depois da capa e some quando outro botão verde, o cartão de preço, o menu, o aviso de cookies ou o rodapé estão à vista; o **vídeo** só baixa quando aparece na tela e não toca sozinho para quem pediu menos movimento ou economia de dados; o **aviso de cookies** só aparece quando a capa sai da tela, para não cobrir a chamada chegando à secretaria (nada da Meta carrega antes da escolha).
 
 O texto não promete nada que o app não faz. Antes de mudar uma frase sobre recurso, confira no app.
 

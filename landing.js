@@ -140,20 +140,18 @@
     atualizarBarra();
   }
 
-  // Quem chega do anúncio vê a capa inteira primeiro: o aviso aparece no primeiro
-  // movimento de rolagem ou depois de 5 segundos. Nada da Meta carrega antes da escolha,
-  // e os dois botões continuam iguais e visíveis.
+  // Quem chega do anúncio vê a capa inteira primeiro: o aviso só aparece quando a capa
+  // sai da tela, para não cobrir a chamada chegando à secretaria. Nada da Meta carrega
+  // antes da escolha, e os dois botões continuam iguais e visíveis.
   function agendarAviso() {
-    var feito = false;
-    function abrir() {
-      if (feito) return;
-      feito = true;
+    var capa = doc.querySelector('.hero');
+    function aoRolar() {
+      if (capa && capa.getBoundingClientRect().bottom > w.innerHeight * 0.35) return;
       w.removeEventListener('scroll', aoRolar);
       mostrarAviso();
     }
-    function aoRolar() { if (w.scrollY > 80) abrir(); }
     w.addEventListener('scroll', aoRolar, { passive: true });
-    setTimeout(abrir, 5000);
+    aoRolar();
   }
 
   if (PIXEL_ON) {
@@ -316,7 +314,7 @@
       if (!t) return;
       var d = t.dataset;
       botoesFaixa.forEach(function (b, k) { b.setAttribute('aria-checked', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
-      precoMes.textContent = 'R$ ' + d.m;
+      precoMes.textContent = 'R$\u00a0' + d.m;
       // "Até 50 alunos" → "até 50 alunos", ao lado do preço.
       var nome = t.querySelector('.tier-name').textContent.trim();
       if (precoFaixa) precoFaixa.textContent = nome.charAt(0).toLowerCase() + nome.slice(1);
@@ -418,18 +416,20 @@
 
   /* ---------- Barra fixa do celular ----------
    * Aparece depois que o botão da capa sai da tela e some quando outro botão verde
-   * está à vista (um botão verde por tela, Brand Book), com o menu aberto, com o
+   * ou o cartão de preço está à vista (um botão verde por tela, Brand Book), com o menu aberto, com o
    * aviso de cookies na tela ou no rodapé. */
   var barra = doc.getElementById('sticky-cta');
   var heroCta = doc.getElementById('cta-hero');
+  var cartaoPreco = doc.querySelector('.preco');
   var verdesVisiveis = new Set();
   var rodapeVisivel = false;
+  var precoVisivel = false;
   var barraLigada = false;
   function atualizarBarra() {
     if (!barra || !heroCta) return;
     var passouCapa = heroCta.getBoundingClientRect().bottom < 0;
     var menuAberto = menu && menu.classList.contains('open');
-    var on = passouCapa && verdesVisiveis.size === 0 && !rodapeVisivel && !menuAberto && !doc.getElementById('aviso-cookies');
+    var on = passouCapa && verdesVisiveis.size === 0 && !rodapeVisivel && !precoVisivel && !menuAberto && !doc.getElementById('aviso-cookies');
     if (on === barraLigada) return;
     barraLigada = on;
     barra.classList.toggle('on', on);
@@ -443,12 +443,14 @@
     var vo = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.target.tagName === 'FOOTER') rodapeVisivel = en.isIntersecting;
+        else if (en.target === cartaoPreco) precoVisivel = en.isIntersecting;
         else if (en.isIntersecting) verdesVisiveis.add(en.target);
         else verdesVisiveis.delete(en.target);
       });
       atualizarBarra();
     });
     doc.querySelectorAll('main .btn-primary').forEach(function (b) { vo.observe(b); });
+    if (cartaoPreco) vo.observe(cartaoPreco);
     var rodape = doc.querySelector('footer');
     if (rodape) vo.observe(rodape);
     w.addEventListener('scroll', atualizarBarra, { passive: true });
