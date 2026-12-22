@@ -5,9 +5,10 @@ Site de `ebdclass.com.br` (GitHub Pages, domínio em `CNAME`). HTML e CSS estát
 | Arquivo | O que é |
 |---|---|
 | `index.html` | A landing page. Textos, seções e dados estruturados (JSON-LD) ficam aqui |
-| `landing.css` | Estilos da landing (`index.html`) |
+| `landing.css` | Estilos da landing e a base das páginas internas (barra, botões, títulos, dúvidas, rodapé) |
 | `landing.js` | Menu mobile, alternância mensal/semestral/anual, a capa (vídeo da chamada e total da secretaria), seletor de preço, barra fixa do celular, aviso de cookies e rastreamento de cliques |
-| `style.css` | Estilos das páginas internas: `ajuda`, `termos`, `privacidade`, `exclusao-conta` |
+| `ajuda.html`, `termos.html`, `privacidade.html`, `exclusao-conta.html` | Páginas internas, no mesmo visual da principal |
+| `paginas.css`, `paginas.js` | Só o que as páginas internas têm a mais: a capa curta, o cartão do documento com o índice ao lado e o menu do celular. Carregue `paginas.css` depois de `landing.css` |
 | `img/` | Telas reais do app (WebP), o símbolo branco e a imagem de compartilhamento `og-ebdclass.jpg` |
 | `video/chamada.mp4` | Gravação real da chamada (10 s, sem som), a mesma do passo a passo do professor no app (`public/videos/professor/passo-1.mp4`), com a "Igreja Exemplo" |
 | `robots.txt`, `sitemap.xml` | SEO. Atualize o `lastmod` do `sitemap.xml` quando mudar uma página |
@@ -29,6 +30,14 @@ Visual: fundo claro, títulos em dois pesos (`.t`: a primeira frase em 400, a se
 Os números das telas combinam: os 21 presentes da capa são os mesmos da tela Geral e do relatório em PDF. Ao trocar uma tela, troque as outras. O link da Google Play fica só no rodapé: a página convida a abrir no navegador, sem instalar.
 
 Ao comparar `saida` e `section_view` com antes de 22/12/2026, lembre que as seções `perguntas`, `demonstracao`, `oferta`, `confianca` e `perfis` não existem mais. As âncoras antigas (`#demonstracao`, `#teste-gratis`, `#seguranca`) continuam levando ao lugar certo.
+
+### Páginas internas
+
+Usam a barra, o rodapé, os títulos em dois pesos e os cartões da principal, com uma capa Céu mais baixa e sem o livro (ele é só da capa principal e do convite final). A barra e o rodapé são repetidos em cada arquivo: mudou um link em `index.html`, mude nas quatro.
+
+- **Termos, Privacidade e Exclusão de conta:** cada item é uma `<section id="...">` e tem um link no índice "Neste documento". Item novo entra nos dois lugares. O `id="cookies"` da Privacidade é usado pelo aviso de cookies e pelo app: não mude.
+- **Mudou o texto dos Termos ou da Privacidade?** Atualize a data na capa e no fim do documento e `TERMOS_VERSAO` no app. Mudança só de visual não mexe na data.
+- **Sem medição:** estas páginas não carregam `landing.js`, então não têm Umami, Pixel nem aviso de cookies. O link "Cookies" do rodapé leva a `index.html#cookies`, que abre o aviso.
 
 ### Preço sem assustar quem ainda vai testar
 

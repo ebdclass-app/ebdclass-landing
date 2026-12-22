@@ -161,6 +161,8 @@
     if (prefs) {
       prefs.hidden = false;
       prefs.addEventListener('click', function (ev) { ev.preventDefault(); mostrarAviso(); });
+      // O link "Cookies" do rodapé das páginas internas traz para cá (index.html#cookies).
+      if (location.hash === '#cookies') mostrarAviso();
     }
   }
 

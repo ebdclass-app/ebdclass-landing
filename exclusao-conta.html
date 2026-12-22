@@ -10,76 +10,66 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<!-- Estilos em style.css — editar lá, não aqui -->
-<link rel="stylesheet" href="style.css">
-<!-- Correção de largura do corpo (evita coluna esmagada) — mesmo ajuste das outras páginas internas -->
-<style>
-.page-body{padding:56px max(6%,calc(50% - 480px)) 80px;max-width:none;margin:0}
-/* Menu mobile — mesmo das outras páginas internas */
-.pg-mtoggle{display:none}.pg-burger{display:none}
-@media(max-width:900px){
-  .pg-body{padding:44px 6% 70px}
-  .pg-cta{padding:24px}
-  .pg-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;border:none;background:transparent;cursor:pointer;padding:10px;z-index:210;flex-shrink:0}
-  .pg-burger span{display:block;height:2px;width:100%;background:#0D1933;border-radius:2px;transition:transform .3s,opacity .3s}
-  #navbar ul{display:none!important;position:fixed;top:70px;left:0;width:100%;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid rgba(10,40,120,0.12);box-shadow:0 12px 30px rgba(10,40,120,0.15);padding:8px 6% 20px;margin:0;z-index:205}
-  #navbar .pg-mtoggle:checked ~ ul{display:flex!important}
-  #navbar ul li{display:block!important;width:100%!important}
-  #navbar ul li a{display:block!important;padding:15px 4px!important;font-size:16px!important;color:#0D1933!important;border-bottom:1px solid rgba(10,40,120,0.12)!important}
-  #navbar ul li:last-child a{border-bottom:none!important}
-  #navbar ul .nav-login,#navbar ul .nav-cta{text-align:center;margin-top:12px}
-  #navbar ul .nav-cta{color:#03163F!important}
-  .pg-mtoggle:checked ~ .pg-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .pg-mtoggle:checked ~ .pg-burger span:nth-child(2){opacity:0}
-  .pg-mtoggle:checked ~ .pg-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="paginas.css">
 </head>
 <body>
-<nav id="navbar">
-<a href="index.html" class="logo">
-<img src="logo.svg" alt="EBD Class" class="logo-img">
-</a>
-<input type="checkbox" id="pg-mtoggle" class="pg-mtoggle">
-<label for="pg-mtoggle" class="pg-burger" aria-label="Abrir menu"><span></span><span></span><span></span></label>
-<ul>
-<li><a href="index.html#recursos">Recursos</a></li>
-<li><a href="index.html#como-funciona">Como funciona</a></li>
-<li><a href="index.html#planos">Planos</a></li>
-<li><a href="index.html#faq">FAQ</a></li>
-<li><a href="https://app.ebdclass.com.br/login" class="nav-login">Entrar</a></li>
-<li><a href="https://app.ebdclass.com.br/cadastro" class="nav-cta">Teste grátis</a></li>
-</ul>
-</nav>
-<div style="height:70px"></div>
-<div class="page-hero">
-<div class="page-hero-label">Exclusão de Conta</div>
-<h1>Você no controle dos <em>seus dados.</em></h1>
-<div class="page-hero-meta">Aplicativo: EBD Class · Desenvolvedor: Samuel Soares</div>
-</div>
-<div class="page-body">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<div class="doc-section">
-<div class="highlight-box">
+<header class="nav" id="topo">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="EBD Class — início"><img src="logo.svg" width="167" height="28" alt="EBD Class"></a>
+    <a class="nav-login-bar" href="https://app.ebdclass.com.br/login">Entrar</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="menu" aria-label="Principal">
+      <a href="index.html#como-funciona">Como funciona</a>
+      <a href="index.html#recursos">Recursos</a>
+      <a href="index.html#planos">Preços</a>
+      <a href="index.html#faq">Dúvidas</a>
+      <a class="nav-login" href="https://app.ebdclass.com.br/login">Entrar</a>
+      <a class="btn btn-brand nav-cta" href="https://app.ebdclass.com.br/cadastro">Testar grátis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<div class="topo-pg">
+  <div class="wrap">
+    <h1 class="t">Exclusão de conta. <b>Você no controle dos seus dados.</b></h1>
+    <p>Aplicativo: EBD Class · Desenvolvedor: Samuel Soares</p>
+  </div>
+</div>
+
+<div class="wrap doc-in">
+  <details class="indice">
+    <summary>Neste documento</summary>
+    <ol>
+      <li><a href="#como-excluir">Como excluir sua conta</a></li>
+      <li><a href="#quais-dados">Quais dados são excluídos</a></li>
+      <li><a href="#prazo">Prazo de exclusão e retenção</a></li>
+      <li><a href="#ajuda">Precisa de ajuda?</a></li>
+    </ol>
+  </details>
+<article class="doc">
+<div class="abre">
 <p>Esta página explica como solicitar a exclusão da sua conta no aplicativo <strong>EBD Class</strong> e quais dados são removidos. A exclusão é feita pelo próprio secretário responsável, diretamente dentro do aplicativo.</p>
 </div>
-</div>
 
-<div class="doc-section">
+<section id="como-excluir">
 <h2>Como excluir sua conta</h2>
 <p>A exclusão é solicitada pelo secretário responsável pela conta da igreja, seguindo estes passos:</p>
-<ul>
+<ol>
 <li>Acesse o aplicativo <strong>EBD Class</strong> e faça login como secretário.</li>
 <li>Abra o menu e vá em <strong>Configurações</strong>.</li>
 <li>Selecione a opção de <strong>encerrar a conta</strong>.</li>
 <li>Um <strong>código de confirmação</strong> será enviado para o e-mail cadastrado do responsável.</li>
 <li>Digite esse código no aplicativo para confirmar a solicitação.</li>
 <li>Após a confirmação, a conta entra em um período de <strong>30 dias</strong> antes da exclusão definitiva, permitindo o retorno caso você mude de ideia.</li>
-</ul>
-</div>
+</ol>
+</section>
 
-<div class="doc-section">
+<section id="quais-dados">
 <h2>Quais dados são excluídos</h2>
 <p>Ao concluir o processo, todos os dados vinculados à conta da igreja são excluídos de forma permanente, incluindo:</p>
 <ul>
@@ -90,43 +80,48 @@
 <li>Registros financeiros lançados na conta</li>
 </ul>
 <p>Contas com <strong>congregações vinculadas</strong> têm toda a estrutura (congregações e respectivos alunos, professores e registros) removida junto com a conta principal.</p>
-</div>
+</section>
 
-<div class="doc-section">
+<section id="prazo">
 <h2>Prazo de exclusão e retenção</h2>
 <p>Após a confirmação por código, a conta permanece em um período de carência de <strong>30 dias</strong>, durante o qual o acesso pode ser retomado. Encerrado esse prazo, todos os dados são <strong>excluídos permanentemente</strong>.</p>
 <p>Alguns registros podem ser mantidos por prazo adicional apenas quando exigido por obrigação legal ou fiscal, conforme previsto na Política de Privacidade.</p>
-</div>
+</section>
 
-<div class="doc-section">
+<section id="ajuda">
 <h2>Precisa de ajuda?</h2>
 <p>Se você não conseguir acessar o aplicativo para concluir a exclusão, entre em contato e faremos a remoção mediante confirmação de titularidade.</p>
-<div class="contact-card">
-<div>
-<strong>Solicitar exclusão ou tirar dúvidas</strong>
-<p>Fale com nossa equipe — respondemos em até 15 dias úteis.</p>
-</div>
-<a href="mailto:ebdclass.app@gmail.com">Enviar e-mail →</a>
-</div>
+</section>
+</article>
 </div>
 
-</div>
-<footer style="background:var(--ink);padding:44px max(6%,calc(50% - 480px));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
-<a href="index.html" style="text-decoration:none;display:flex;align-items:center;">
-<img src="logo-branco.svg" alt="EBD Class" style="height:28px;width:auto">
-</a>
-<div style="display:flex;gap:28px;flex-wrap:wrap;">
-<a href="index.html#recursos" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-family:var(--font);">Recursos</a>
-<a href="index.html#planos" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-family:var(--font);">Planos</a>
-<a href="ajuda.html" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-family:var(--font);">Ajuda</a>
-<a href="privacidade.html" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-family:var(--font);">Privacidade</a>
-<a href="termos.html" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-family:var(--font);">Termos de uso</a>
-<a href="https://wa.me/5586988197951" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-family:var(--font);">WhatsApp</a>
-</div>
-<div style="font-size:13px;color:rgba(255,255,255,0.65);font-family:var(--font);">© 2026 EBD Class</div>
+<section class="wrap fale" aria-labelledby="h-fale">
+  <div>
+    <h2 id="h-fale">Solicitar exclusão ou tirar dúvidas</h2>
+    <p>Fale com nossa equipe — respondemos em até 15 dias úteis.</p>
+  </div>
+  <a class="btn" href="mailto:ebdclass.app@gmail.com">Enviar e-mail</a>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a href="index.html" aria-label="EBD Class — início"><img src="logo-branco.svg" width="167" height="28" alt="EBD Class" loading="lazy"></a>
+    <nav aria-label="Rodapé">
+      <a href="ajuda.html">Ajuda</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="index.html#cookies">Cookies</a>
+      <a href="termos.html">Termos de uso</a>
+      <a href="https://wa.me/5586988197951" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/ebdclass.app/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://play.google.com/store/apps/details?id=br.com.ebdclass.app" target="_blank" rel="noopener">Google Play</a>
+      <a href="https://app.ebdclass.com.br/login">Entrar</a>
+    </nav>
+    <small>© 2026 EBD Class</small>
+  </div>
 </footer>
-<script>
-document.querySelectorAll('#navbar ul a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('pg-mtoggle').checked=false;}));
-</script>
+
+<script src="paginas.js" defer></script>
 </body>
 </html>

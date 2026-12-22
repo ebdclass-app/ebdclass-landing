@@ -1,5 +1,6 @@
 /* EBD Class — landing page (index.html). Mobile-first.
-   As páginas internas (ajuda, termos, privacidade) continuam usando style.css.
+   As páginas internas (ajuda, termos, privacidade, exclusão de conta) usam este arquivo e,
+   por cima dele, paginas.css. Mudou a barra, os botões ou o rodapé aqui, muda lá também.
    Cores, fontes e formas seguem o Brand Book (ebdclass-app, docs/marca). */
 
 :root{

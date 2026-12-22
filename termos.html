@@ -10,85 +10,61 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<style>
-.pg-hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0A2878 0%,#0D1933 60%,#091428 100%);padding:118px max(6%,calc(50% - 440px)) 56px;text-align:center}
-.pg-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(26,92,255,0.25),transparent 62%);pointer-events:none}
-.pg-hero-in{position:relative;z-index:1;max-width:720px;margin:0 auto}
-.pg-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#fff;padding:7px 16px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:22px}
-.pg-tag .pg-dot{width:6px;height:6px;background:#00C896;border-radius:50%;box-shadow:0 0 8px #00C896}
-.pg-hero h1{font-family:'Nunito Sans',sans-serif;font-size:clamp(28px,20px + 2vw,44px);font-weight:800;line-height:1.08;letter-spacing:-1px;color:#fff;margin-bottom:14px}
-.pg-hero h1 em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.01em;color:#63EDC4}
-.pg-meta{font-size:14px;color:rgba(255,255,255,0.55)}
-.pg-body{width:100%;max-width:780px;margin:0 auto;padding:64px 24px 90px}
-.pg-highlight{background:#EBF0FF;border:1px solid #C4CFE8;border-radius:16px;padding:22px 26px;margin-bottom:44px}
-.pg-highlight p{font-size:15px;color:#1E2D4A;line-height:1.7;margin:0}
-.pg-sec{margin-bottom:38px}
-.pg-sec h2{font-size:21px;font-weight:800;color:#0D1933;margin-bottom:14px;letter-spacing:-0.3px}
-.pg-sec h3{font-size:15px;font-weight:800;color:#0A2878;margin:18px 0 8px}
-.pg-sec p{font-size:15px;color:#5A6785;line-height:1.8;margin-bottom:12px}
-.pg-sec ul{list-style:none;padding:0;margin:0 0 12px}
-.pg-sec li{position:relative;padding-left:24px;font-size:15px;color:#5A6785;line-height:1.7;margin-bottom:9px}
-.pg-sec li::before{content:'';position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:50%;background:#00C896}
-.pg-sec a{color:#0A2878;font-weight:700}
-.pg-sec strong{color:#1E2D4A}
-.pg-cta{background:linear-gradient(120deg,#0A2878,#0D1933);border-radius:20px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:36px}
-.pg-cta strong{font-size:17px;color:#fff;display:block;margin-bottom:4px}
-.pg-cta p{font-size:14px;color:rgba(255,255,255,0.65);margin:0}
-.pg-cta a{background:#fff;color:#0A2878;padding:13px 26px;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0}
-#navbar{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 max(6%,calc(50% - 480px));height:70px;background:rgba(255,255,255,0.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(10,40,120,0.12)}
-.pg-mtoggle{display:none}.pg-burger{display:none}
-@media(max-width:900px){
-  .pg-body{padding:44px 6% 70px}
-  .pg-cta{padding:24px}
-  .pg-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;border:none;background:transparent;cursor:pointer;padding:10px;z-index:210;flex-shrink:0}
-  .pg-burger span{display:block;height:2px;width:100%;background:#0D1933;border-radius:2px;transition:transform .3s,opacity .3s}
-  #navbar ul{display:none!important;position:fixed;top:70px;left:0;width:100%;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid rgba(10,40,120,0.12);box-shadow:0 12px 30px rgba(10,40,120,0.15);padding:8px 6% 20px;margin:0;z-index:205}
-  #navbar .pg-mtoggle:checked ~ ul{display:flex!important}
-  #navbar ul li{display:block!important;width:100%!important}
-  #navbar ul li a{display:block!important;padding:15px 4px!important;font-size:16px!important;color:#0D1933!important;border-bottom:1px solid rgba(10,40,120,0.12)!important}
-  #navbar ul li:last-child a{border-bottom:none!important}
-  #navbar ul .nav-login,#navbar ul .nav-cta{text-align:center;margin-top:12px}
-  #navbar ul .nav-cta{color:#03163F!important}
-  .pg-mtoggle:checked ~ .pg-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .pg-mtoggle:checked ~ .pg-burger span:nth-child(2){opacity:0}
-  .pg-mtoggle:checked ~ .pg-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-}
-body{display:block!important}
-.pg-body,.pg-highlight,.pg-contact,.pg-cta,.pg-faq,.pg-sec{width:auto;box-sizing:border-box}
-.pg-body *{min-width:0}
-@media(max-width:900px){.pg-body{padding:44px 18px 70px}.pg-hero{padding:104px 6% 44px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="paginas.css">
 </head>
 <body>
-<nav id="navbar">
-<a href="index.html" class="logo"><img src="logo.svg" alt="EBD Class" class="logo-img"></a>
-<input type="checkbox" id="pg-mtoggle" class="pg-mtoggle">
-<label for="pg-mtoggle" class="pg-burger"><span></span><span></span><span></span></label>
-<ul>
-<li><a href="index.html#recursos">Recursos</a></li>
-<li><a href="index.html#planos">Planos</a></li>
-<li><a href="index.html#faq">FAQ</a></li>
-<li><a href="https://app.ebdclass.com.br/login" class="nav-login">Entrar</a></li>
-<li><a href="https://app.ebdclass.com.br/cadastro" class="nav-cta">Teste grátis</a></li>
-</ul>
-</nav>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<div class="pg-hero">
-<div class="pg-hero-in">
-<div class="pg-tag"><span class="pg-dot"></span>Termos de uso</div>
-<h1>Transparência em <em>cada detalhe</em></h1>
-<div class="pg-meta">Última atualização: 24 de novembro de 2026 · Válido para todos os planos</div>
-</div>
+<header class="nav" id="topo">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="EBD Class — início"><img src="logo.svg" width="167" height="28" alt="EBD Class"></a>
+    <a class="nav-login-bar" href="https://app.ebdclass.com.br/login">Entrar</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="menu" aria-label="Principal">
+      <a href="index.html#como-funciona">Como funciona</a>
+      <a href="index.html#recursos">Recursos</a>
+      <a href="index.html#planos">Preços</a>
+      <a href="index.html#faq">Dúvidas</a>
+      <a class="nav-login" href="https://app.ebdclass.com.br/login">Entrar</a>
+      <a class="btn btn-brand nav-cta" href="https://app.ebdclass.com.br/cadastro">Testar grátis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<div class="topo-pg">
+  <div class="wrap">
+    <h1 class="t">Termos de uso. <b>Transparência em cada detalhe.</b></h1>
+    <p>Última atualização: 24 de novembro de 2026 · Válido para todos os planos</p>
+  </div>
 </div>
 
-<div class="pg-body">
-<div class="pg-highlight">
+<div class="wrap doc-in">
+  <details class="indice">
+    <summary>Neste documento</summary>
+    <ol>
+      <li><a href="#item-1">1. Definições</a></li>
+      <li><a href="#item-2">2. Descrição do serviço</a></li>
+      <li><a href="#item-3">3. Cadastro e conta</a></li>
+      <li><a href="#item-4">4. Período de teste e assinatura</a></li>
+      <li><a href="#item-5">5. Cancelamento e reembolso</a></li>
+      <li><a href="#item-6">6. Uso aceitável</a></li>
+      <li><a href="#item-7">7. Responsabilidade pelos dados da igreja</a></li>
+      <li><a href="#item-8">8. Disponibilidade do serviço</a></li>
+      <li><a href="#item-9">9. Propriedade intelectual</a></li>
+      <li><a href="#item-10">10. Limitação de responsabilidade</a></li>
+      <li><a href="#item-11">11. Alterações nos termos</a></li>
+      <li><a href="#item-12">12. Foro e legislação</a></li>
+    </ol>
+  </details>
+<article class="doc">
+<div class="abre">
 <p>Ao criar uma conta no EBD Class, você concorda com estes Termos de Uso. Leia com atenção antes de usar o serviço. Em caso de dúvida, fale com a gente pelo WhatsApp antes de prosseguir.</p>
 </div>
 
-<div class="pg-sec">
+<section id="item-1">
 <h2>1. Definições</h2>
 <ul>
 <li><strong>EBD Class:</strong> plataforma de gestão da Escola Bíblica Dominical</li>
@@ -96,14 +72,14 @@ body{display:block!important}
 <li><strong>Usuário:</strong> quem tem acesso ao sistema (secretário, professor, pastor)</li>
 <li><strong>Conta:</strong> o acesso individual vinculado a um usuário ou e-mail</li>
 </ul>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-2">
 <h2>2. Descrição do serviço</h2>
 <p>O EBD Class oferece gestão online da Escola Bíblica Dominical: chamada digital, relatórios automáticos, controle de frequência, alertas de ausência e painel por campo e setor. O serviço é prestado mediante assinatura mensal, semestral ou anual.</p>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-3">
 <h2>3. Cadastro e conta</h2>
 <ul>
 <li>O cadastro é individual e intransferível</li>
@@ -112,9 +88,9 @@ body{display:block!important}
 <li>Em caso de acesso não autorizado, avise-nos imediatamente pelo WhatsApp</li>
 <li>Contas com informações falsas podem ser suspensas sem aviso prévio</li>
 </ul>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-4">
 <h2>4. Período de teste e assinatura</h2>
 <p>Oferecemos <strong>4 domingos (28 dias) de teste gratuito</strong>, sem cartão de crédito. Ao fim do período, o acesso é pausado caso não haja contratação. A assinatura pode ser mensal, semestral (6 meses pagos de uma vez) ou anual (12 meses pagos de uma vez), conforme o plano escolhido.</p>
 <h3>Formas de pagamento</h3>
@@ -123,9 +99,9 @@ body{display:block!important}
 <li>Boleto bancário</li>
 <li>Pix</li>
 </ul>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-5">
 <h2>5. Cancelamento e reembolso</h2>
 <p>O cancelamento pode ser feito a qualquer momento, sem multa ou fidelidade:</p>
 <ul>
@@ -136,9 +112,9 @@ body{display:block!important}
 <h3>Garantia de 30 dias (semestral e anual)</h3>
 <p>Na primeira contratação de um plano semestral ou anual, se o EBD Class não servir para a sua escola, devolvemos o valor pago. Basta pedir pelo WhatsApp ou pelo e-mail <a href="mailto:ebdclass.app@gmail.com">ebdclass.app@gmail.com</a> em até 30 dias do pagamento. A devolução é feita pela mesma forma de pagamento e o plano é encerrado.</p>
 <p>No plano mensal, exceções de reembolso são analisadas caso a caso, mediante contato pelo WhatsApp em até 7 dias do pagamento.</p>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-6">
 <h2>6. Uso aceitável</h2>
 <p>O EBD Class deve ser usado apenas para a gestão legítima da Escola Bíblica Dominical. É proibido:</p>
 <ul>
@@ -149,9 +125,9 @@ body{display:block!important}
 <li>Sobrecarregar intencionalmente a infraestrutura</li>
 </ul>
 <p>O descumprimento pode resultar em cancelamento imediato, sem reembolso.</p>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-7">
 <h2>7. Responsabilidade pelos dados da igreja</h2>
 <p>O Contratante é responsável por:</p>
 <ul>
@@ -160,53 +136,63 @@ body{display:block!important}
 <li>Garantir que os usuários usem o sistema adequadamente</li>
 <li>Cumprir a LGPD quanto ao tratamento dos dados dos membros</li>
 </ul>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-8">
 <h2>8. Disponibilidade do serviço</h2>
 <p>Buscamos manter o sistema disponível o tempo todo. Manutenções programadas são avisadas com no mínimo 24 horas de antecedência. Não nos responsabilizamos por indisponibilidades causadas por falha de internet do usuário, força maior ou situações fora do nosso controle.</p>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-9">
 <h2>9. Propriedade intelectual</h2>
 <p>Todo o código, design, marca e conteúdo do EBD Class pertencem exclusivamente ao desenvolvedor. Usar a plataforma não concede direito de propriedade sobre o sistema. Os dados inseridos pela igreja pertencem exclusivamente à própria igreja.</p>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-10">
 <h2>10. Limitação de responsabilidade</h2>
 <p>Não nos responsabilizamos por danos indiretos, lucros cessantes ou perdas decorrentes do uso ou da impossibilidade de uso do serviço, salvo nos casos previstos em lei. Nossa responsabilidade total é limitada ao valor pago nos últimos 30 dias.</p>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-11">
 <h2>11. Alterações nos termos</h2>
 <p>Podemos atualizar estes termos a qualquer momento. Avisamos por e-mail com no mínimo 15 dias de antecedência para mudanças relevantes. O uso continuado após a vigência implica aceite.</p>
 <p><strong>Última atualização:</strong> 24 de novembro de 2026 (teste grátis de 4 domingos, item 4). Versão anterior: novembro de 2026 (plano semestral e garantia de 30 dias, item 5).</p>
-</div>
+</section>
 
-<div class="pg-sec">
+<section id="item-12">
 <h2>12. Foro e legislação</h2>
 <p>Este contrato é regido pela legislação brasileira. Fica eleito o foro da comarca de <strong>Teresina, Piauí</strong> para resolver quaisquer controvérsias, com renúncia a qualquer outro, por mais privilegiado que seja.</p>
+</section>
+</article>
 </div>
 
-<div class="pg-cta">
-<div>
-<strong>Dúvidas sobre os termos?</strong>
-<p>Fale com a gente antes de contratar — sem compromisso.</p>
-</div>
-<a href="https://wa.me/5586988197951?text=Olá!%20Tenho%20uma%20dúvida%20sobre%20os%20termos%20do%20EBD%20Class." target="_blank" rel="noopener">Falar no WhatsApp →</a>
-</div>
-</div>
+<section class="wrap fale" aria-labelledby="h-fale">
+  <div>
+    <h2 id="h-fale">Dúvidas sobre os termos?</h2>
+    <p>Fale com a gente antes de contratar — sem compromisso.</p>
+  </div>
+  <a class="btn" href="https://wa.me/5586988197951?text=Olá!%20Tenho%20uma%20dúvida%20sobre%20os%20termos%20do%20EBD%20Class." target="_blank" rel="noopener">Falar no WhatsApp</a>
+</section>
 
-<footer>
-<a href="index.html" class="footer-logo"><img src="logo-branco.svg" alt="EBD Class" class="footer-logo-img"></a>
-<div class="footer-links">
-<a href="index.html#recursos">Recursos</a><a href="index.html#planos">Planos</a><a href="ajuda.html">Ajuda</a>
-<a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a><a href="https://wa.me/5586988197951" target="_blank" rel="noopener">WhatsApp</a>
-</div>
-<div class="footer-copy">© 2026 EBD Class</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a href="index.html" aria-label="EBD Class — início"><img src="logo-branco.svg" width="167" height="28" alt="EBD Class" loading="lazy"></a>
+    <nav aria-label="Rodapé">
+      <a href="ajuda.html">Ajuda</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="index.html#cookies">Cookies</a>
+      <a href="termos.html" aria-current="page">Termos de uso</a>
+      <a href="https://wa.me/5586988197951" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/ebdclass.app/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://play.google.com/store/apps/details?id=br.com.ebdclass.app" target="_blank" rel="noopener">Google Play</a>
+      <a href="https://app.ebdclass.com.br/login">Entrar</a>
+    </nav>
+    <small>© 2026 EBD Class</small>
+  </div>
 </footer>
-<script>
-document.querySelectorAll('#navbar ul a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('pg-mtoggle').checked=false;}));
-</script>
+
+<script src="paginas.js" defer></script>
 </body>
 </html>
