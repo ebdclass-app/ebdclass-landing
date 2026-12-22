@@ -18,13 +18,14 @@ Site de `ebdclass.com.br` (GitHub Pages, domínio em `CNAME`). HTML e CSS estát
 A ordem das seções segue o caminho de quem chega do anúncio do Instagram, quase sempre pelo celular. A página foi encurtada de 17,7 para 13,3 telas de celular em 24/11/2026: três seções diziam as mesmas oito ideias em 36 cartões.
 
 1. **Capa:** a pergunta "Quantos alunos vieram domingo? A resposta está no celular." No formato das capas de SaaS que convertem (Linear, Plausible, Notion, Stripe): pouco texto antes do botão e **dois caminhos**, o verde "Quero experimentar na minha igreja" e o de contorno "Ver funcionando no WhatsApp", para quem ainda não quer criar conta. As condições fecham o bloco numa linha só, com o preço ("4 domingos grátis · Sem cartão · Depois, a partir de R$ 34,90/mês"). No celular, "Entrar" do topo é o link discreto "Já uso · Entrar" (`login_click` com `where = nav_celular`), porque o botão disputava a atenção com o teste grátis. Os cartões "Relatório em PDF" e "Chamada salva · o painel já somou" são os mesmos do anúncio "Imagem | Telas", para quem clicou reconhecer a página.
-2. **Faixa de garantias:** sem internet, celular ou computador, dados no Brasil, suporte humano.
+2. **Faixa de garantias:** sem internet, celular ou computador, dados no Brasil, suporte humano. No celular ficam só os títulos.
 3. **Perguntas:** quatro perguntas que o pastor faz e a caderneta não responde, cada uma com a resposta no EBD Class.
-4. **Recursos:** seis tarefas da secretaria que saem do papel (turmas, frequência, relatório, professores, financeiro e revistas, congregações).
-5. **Gravação real:** o vídeo da chamada e as cinco telas no carrossel. É a seção com mais interação no Umami (17 trocas de tela e 15 vídeos em 30 dias); não encurtar sem olhar esses números.
-6. **Quem usa:** cinco papéis, um ganho em uma linha cada.
-7. **Teste grátis**, com a linha do tempo dos quatro domingos e o bloco para quem precisa da aprovação do pastor.
-8. **Regras claras**, **preços**, **dúvidas** (oito) e o **convite final**.
+4. **Gravação real:** o vídeo da chamada e as cinco telas no carrossel. É a seção com mais interação no Umami (17 trocas de tela e 15 vídeos em 30 dias); não encurtar sem olhar esses números.
+5. **Recursos:** seis tarefas da secretaria que saem do papel (turmas, frequência, relatório, professores, financeiro e revistas, congregações).
+6. **Teste grátis**, com a linha do tempo dos quatro domingos e o bloco para quem precisa da aprovação do pastor.
+7. **Regras claras**, **preços**, **dúvidas** (oito) e o **convite final**.
+
+**O que mudou em 22/12/2026.** A seção "Quem usa" saiu: repetia as perguntas e os recursos. A gravação real passou para antes dos recursos, para o app aparecer mais cedo. No celular, a capa ficou mais compacta para a tela do app entrar na primeira dobra. A garantia de 30 dias passou a aparecer ao lado do preço, sempre com a condição dos Termos ("na primeira contratação"). Ao comparar os eventos `saida` e `section_view` de antes e depois, lembre que a ordem das seções mudou e que `perfis` não existe mais.
 
 **O que foi cortado em 24/11/2026, e por quê.** A seção "Antes e depois" saiu inteira: repetia pela terceira vez o que as perguntas e os recursos já dizem. As perguntas foram de 6 para 4, os recursos de 8 para 6, "quem usa" perdeu as três sub-linhas de cada papel, "regras claras" foi de 6 para 4 itens (a Google Play já está no rodapé) e as dúvidas de 14 para 8 — saíram as que a própria página responde. O JSON-LD do FAQ acompanha as perguntas visíveis; mudar uma, mudar a outra.
 
