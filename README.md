@@ -17,16 +17,16 @@ Site de `ebdclass.com.br` (GitHub Pages, domínio em `CNAME`). HTML e CSS estát
 
 A página foi refeita para explicar o sistema depressa: seis seções e cerca de 320 palavras à vista no celular (eram dez e cerca de 1.400). Regra para mudar qualquer coisa: a imagem explica, o texto só dá o nome. Se um bloco precisa de parágrafo, ele vai para as Dúvidas ou para a Ajuda.
 
-1. **Capa:** "O professor marca no celular. A secretaria vê na hora." O celular sai da lombada do livro do símbolo e mostra a gravação real da chamada. Ao lado, o cartão "Na secretaria" acompanha: a turma Adolescentes sai de "Pendente" e o total sobe de 16 para 21 no segundo em que o professor salva (`SALVOU` em `landing.js`). Toca duas vezes e para; o botão ao lado pausa e repete. Só começa com o cartão à vista.
+1. **Capa:** "Você marca no celular. O relatório sai pronto." O título fala com quem lê, que é quase sempre o secretário: é ele quem escolhe o sistema e, em muitas igrejas, quem faz a chamada. O celular sai da lombada do livro do símbolo e mostra a gravação real da chamada. Ao lado, o cartão "Na secretaria" acompanha: a turma Adolescentes sai de "Pendente" e o total sobe de 16 para 21 no segundo em que o professor salva (`SALVOU` em `landing.js`). Toca duas vezes e para; o botão ao lado pausa e repete. Só começa com o cartão à vista.
 2. **Como funciona:** três passos, do P na sala ao relatório do pastor.
 3. **Recursos:** cinco cartões, cada um com o recorte de uma tela: faltas seguidas, computador, sem sinal, revistas, congregações. No celular, os dois últimos ficam sem tela, para encurtar a página.
-4. **Preços:** um preço por vez. A tabela completa e as condições (garantia, aniversariantes, pagamento) ficam em "Ver todos os planos".
-5. **Dúvidas:** cinco, só o que os cartões não respondem. O JSON-LD acompanha as perguntas visíveis: mudar uma, mudar a outra.
+4. **Preços:** um preço por vez. A tabela completa e as condições (garantia, aniversariantes, pagamento) ficam em "Ver todos os planos"; ali o número grande é o que se paga de uma vez (o ano ou o semestre) e o valor por mês vem embaixo.
+5. **Dúvidas:** seis, só o que os cartões não respondem. O JSON-LD acompanha as perguntas visíveis: mudar uma, mudar a outra.
 6. **Convite final.**
 
 Visual: fundo claro, títulos em dois pesos (`.t`: a primeira frase em 400, a segunda em 800 no Azul EBD), cartões brancos sem borda e telas recortadas que somem na borda de baixo. O livro só aparece grande na capa e no convite final. O único movimento automático é o da capa.
 
-Os números das telas combinam: os 21 presentes da capa são os mesmos da tela Geral e do relatório em PDF. Ao trocar uma tela, troque as outras.
+Os números das telas combinam: os 21 presentes da capa são os mesmos da tela Geral e do relatório em PDF. Ao trocar uma tela, troque as outras. O link da Google Play fica só no rodapé: a página convida a abrir no navegador, sem instalar.
 
 Ao comparar `saida` e `section_view` com antes de 22/12/2026, lembre que as seções `perguntas`, `demonstracao`, `oferta`, `confianca` e `perfis` não existem mais. As âncoras antigas (`#demonstracao`, `#teste-gratis`, `#seguranca`) continuam levando ao lugar certo.
 

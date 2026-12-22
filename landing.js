@@ -274,17 +274,23 @@
   // desconto e anual com 12 meses pelo preço de 10.
   var cycleBtns = doc.querySelectorAll('.cycle button');
   var tiers = doc.querySelectorAll('.tier[data-m]');
+  function centavos(v) { return Number(v.replace(/\D/g, '')); }
+  function reais(c) { return String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+$)/g, '.') + ',' + ('0' + c % 100).slice(-2); }
   function setCycle(c) {
     cycleBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cycle === c ? 'true' : 'false'); });
     tiers.forEach(function (t) {
       var d = t.dataset;
       var de = t.querySelector('.tier-de');
       var sub = t.querySelector('.tier-sub');
-      var preco = c === 'anual' ? d.a : c === 'semestral' ? d.s : d.m;
+      // O número grande é o que a igreja paga de uma vez; o valor por mês vem embaixo.
+      var meses = c === 'anual' ? 12 : c === 'semestral' ? 6 : 1;
+      var preco = c === 'anual' ? d.aTotal : c === 'semestral' ? d.sTotal : d.m;
       t.querySelector('.tier-price b').textContent = 'R$ ' + preco;
+      t.querySelector('.tier-price span').textContent = c === 'anual' ? 'por ano' : c === 'semestral' ? 'por 6 meses' : 'por mês';
       de.hidden = c === 'mensal';
-      if (c === 'anual') sub.textContent = 'R$ ' + d.aTotal + ' por ano · economize R$ ' + d.aEco;
-      else if (c === 'semestral') sub.textContent = 'R$ ' + d.sTotal + ' a cada 6 meses · economize R$ ' + d.sEco;
+      de.textContent = 'R$ ' + reais(centavos(d.m) * meses);
+      if (c === 'anual') sub.textContent = 'Dá R$\u00a0' + d.a + ' por mês, economia de R$\u00a0' + d.aEco;
+      else if (c === 'semestral') sub.textContent = 'Dá R$\u00a0' + d.s + ' por mês, economia de R$\u00a0' + d.sEco;
       else sub.textContent = d.mSub;
     });
   }
@@ -348,13 +354,13 @@
   });
 
   /* ---------- Capa: a gravação da chamada e o total da secretaria ----------
-   * A gravação (226 KB) só baixa quando aparece na tela. Toca duas vezes, sem som, com
+   * A gravação (223 KB) só baixa quando aparece na tela. Toca duas vezes, sem som, com
    * um botão que pausa e repete. Quando o professor salva, a turma sai de "Pendente" e o
    * total sobe de 16 para 21. Com "menos movimento" ou economia de dados, nada toca
    * sozinho: a página mostra o total pronto e o botão. */
   var video = doc.getElementById('video-chamada');
   if (video) {
-    var SALVOU = 6.2; // segundo da gravação em que a chamada é salva
+    var SALVOU = 6.4; // segundo da gravação em que a chamada é salva
     var playBtn = video.parentNode.querySelector('.video-play');
     var total = doc.getElementById('total');
     var totalN = doc.getElementById('total-n');
