@@ -2,7 +2,7 @@
 
 > EBD Class (também escrito EBDClass) é um sistema online brasileiro, vendido por assinatura, para a gestão da Escola Bíblica Dominical (EBD) de igrejas evangélicas. O professor faz a chamada pelo celular, inclusive sem internet, e o secretário acompanha a frequência de todas as turmas num só painel, com relatórios prontos para imprimir ou salvar em PDF.
 
-O EBD Class funciona direto no navegador do celular ou do computador, sem instalar nada. No Android também há o aplicativo na Google Play; no iPhone, é possível adicionar à tela inicial pelo Safari. Os dados ficam em servidores no Brasil e o tratamento segue a LGPD.
+O EBD Class funciona direto no navegador do celular ou do computador, sem instalar nada. No Android também há o aplicativo na Google Play; no iPhone, é possível adicionar à tela inicial pelo Safari. O banco de dados fica no Brasil e o tratamento segue a LGPD.
 
 Não confundir com outros produtos de nome parecido: o EBD Class é só para a gestão da Escola Bíblica Dominical. Não é uma revista ou currículo de lições, nem uma plataforma de cursos.
 
@@ -10,8 +10,8 @@ Não confundir com outros produtos de nome parecido: o EBD Class é só para a g
 
 - Igrejas evangélicas de qualquer denominação que têm Escola Bíblica Dominical.
 - Secretários e superintendentes da EBD, que cuidam das turmas, dos alunos, dos relatórios e do financeiro.
-- Professores da EBD, que fazem a chamada da própria turma. O secretário cadastra cada professor com usuário e senha.
-- Campos e ministérios com sede e congregações: a sede acompanha todas as congregações no mesmo painel, com relatório de campo.
+- Professores da EBD, que fazem a chamada da própria turma. O secretário cadastra cada professor e manda um link pelo WhatsApp; o professor cria a senha e entra.
+- Campos e ministérios com sede e congregações: cada congregação tem o próprio secretário e a sede acompanha todas no mesmo painel, com relatório de campo.
 
 ## O que o sistema faz
 
