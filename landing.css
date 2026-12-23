@@ -85,22 +85,25 @@ h2.t{font-size:clamp(31px,22px + 2.5vw,54px);text-align:center;margin-bottom:cla
 .hero h1{font-size:clamp(36px,24px + 3.6vw,74px);line-height:1.03}
 .lead{max-width:32em;text-wrap:balance;font-size:clamp(17px,16px + .3vw,20px);line-height:1.5;color:#3D4D6A;margin:16px 0 22px}
 .nota{margin-top:14px;font-size:15px;color:#3D4D6A}
-.palco{position:relative;height:400px;margin-top:26px}
+.palco{position:relative;padding-bottom:36px;margin-top:26px}
 .palco .livro{position:absolute;left:50%;top:-10px;width:720px;max-width:none;transform:translateX(-50%);opacity:.72}
-.fone{position:absolute;left:50%;top:0;width:246px;margin-left:-123px;padding:7px;border-radius:40px;background:#091428;box-shadow:0 40px 80px -20px rgba(9,47,125,.5),0 0 0 1px rgba(9,47,125,.25)}
+.fone{position:relative;width:clamp(238px,72vw,290px);margin:0 auto;padding:7px;border-radius:40px;background:#091428;box-shadow:0 40px 80px -20px rgba(9,47,125,.5),0 0 0 1px rgba(9,47,125,.25)}
 .fone video{width:100%;aspect-ratio:600/1298;object-fit:cover;border-radius:33px;background:var(--bg)}
 .video-play{position:absolute;right:-38px;top:120px;width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 30px rgba(9,47,125,.4)}
 .video-play[hidden]{display:none}
 .video-play svg{margin-left:3px}
 .video-play.tocando{background:#fff;color:var(--blue)}
 .video-play.tocando svg{margin-left:0}
-/* O que a secretaria vê: "Pendente" vira "5 de 7" quando o professor salva na gravação */
-.total{position:absolute;left:50%;top:228px;width:300px;margin-left:-150px;display:grid;grid-template-columns:92px 1fr;gap:0 16px;align-items:center;padding:14px 18px;border-radius:20px;background:#fff;box-shadow:0 30px 60px -16px rgba(9,47,125,.38)}
+/* O que a secretaria vê: "Pendente" vira "5 de 7" quando o professor salva na gravação.
+   Nunca por cima do celular: embaixo dele no telefone (só a turma que muda), ao lado nas telas largas. */
+.total{position:relative;width:min(312px,calc(100% - 32px));margin:14px auto 0;display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:center;padding:12px 18px;border-radius:20px;background:#fff;box-shadow:0 30px 60px -16px rgba(9,47,125,.38)}
 .total-t{font-size:13px;font-weight:700;color:var(--muted)}
 .total ul{grid-column:2;grid-row:1/3}
 .total-n{font-size:15px;font-weight:700;color:var(--green-ink)}
-.total-n b{display:block;transform-origin:left;font-size:42px;line-height:1;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.total li{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px;font-size:13px;font-weight:600;border-top:1px solid var(--ice)}
+.total-n b{display:inline-block;transform-origin:left;font-size:34px;line-height:1;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.total li{position:relative;display:none;justify-content:space-between;align-items:center;gap:8px;min-height:42px;font-size:14px;font-weight:600}
+.total .chega{display:grid;justify-content:stretch;justify-items:end;gap:2px}
+.total-n{white-space:nowrap}
 .total i{white-space:nowrap;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
 .chega::before{content:'';position:absolute;inset:0 -10px;border-radius:8px;background:#E6FAF5;opacity:0}
 .chega span,.chega i{position:relative}
@@ -114,19 +117,19 @@ h2.t{font-size:clamp(31px,22px + 2.5vw,54px);text-align:center;margin-bottom:cla
 @media(min-width:760px){
   .hero{padding-top:calc(var(--nav-h) + 44px)}
   .lead{margin:22px 0 30px}
-  .palco{height:560px;margin-top:44px}
+  .palco{height:700px;padding-bottom:0;margin-top:44px}
   .palco .livro{width:1240px;top:-60px}
-  .fone{width:310px;margin-left:-155px;border-radius:50px;padding:9px}
+  .fone{position:absolute;left:50%;top:0;width:310px;margin:0 0 0 -155px;border-radius:50px;padding:9px}
   .fone video{border-radius:42px}
   .video-play{right:auto;left:-38px;top:200px}
-  .total{display:block;width:270px;margin-left:140px;top:130px;padding:24px 26px 16px;border-radius:24px}
+  .total{display:block;position:absolute;left:50%;width:270px;margin:0 0 0 172px;top:130px;padding:24px 26px 16px;border-radius:24px}
   .total-t{font-size:15px}
   .total-n{font-size:17px;margin-bottom:14px}
-  .total-n b{display:inline-block;font-size:60px}
-  .total li{min-height:42px;font-size:15.5px}
+  .total-n b{font-size:60px}
+  .total li,.total .chega{display:flex;justify-content:space-between;gap:8px;min-height:42px;font-size:15.5px;border-top:1px solid var(--ice)}
   .chega .pend{font-size:13px}
 }
-@media(min-width:760px) and (max-width:959px){.fone{margin-left:-290px}.total{margin-left:5px}.video-play{left:auto;right:-38px;top:60px}}
+@media(min-width:760px) and (max-width:959px){.fone{margin-left:-310px}.total{margin-left:18px}.video-play{left:auto;right:-38px;top:60px}}
 @media(min-width:1200px){.palco .livro{width:1320px;top:-70px}}
 
 /* ---------- Seções e cartões ---------- */

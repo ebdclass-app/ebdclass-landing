@@ -356,7 +356,7 @@
   });
 
   /* ---------- Capa: a gravação da chamada e o total da secretaria ----------
-   * A gravação (223 KB) só baixa quando aparece na tela. Toca duas vezes, sem som, com
+   * A gravação (386 KB) só baixa quando aparece na tela. Toca duas vezes, sem som, com
    * um botão que pausa e repete. Quando o professor salva, a turma sai de "Pendente" e o
    * total sobe de 16 para 21. Com "menos movimento" ou economia de dados, nada toca
    * sozinho: a página mostra o total pronto e o botão. */
@@ -411,23 +411,27 @@
     if (reduced || economia || !('IntersectionObserver' in w)) {
       botao();
     } else {
-      // Só começa com o cartão da secretaria à vista: é nele que a chamada chega.
+      // Só começa com o celular quase inteiro à vista, para ninguém perder o primeiro toque.
+      // Em tela baixa, onde ele não cabe, basta que ocupe boa parte dela.
+      var alvo = Math.min(0.8, 0.8 * (w.innerHeight - 64) / video.offsetHeight);
       if (total) total.classList.add('espera'), totalN.textContent = '16', salvo = false;
       new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (en.isIntersecting) { if (voltas < 2 && !video.ended && !pausado) tocar('auto'); }
           else if (!video.paused) video.pause();
         });
-      }, { threshold: 0.6 }).observe(total || video);
+      }, { threshold: alvo }).observe(video);
     }
   }
 
   /* ---------- Barra fixa do celular ----------
-   * Aparece depois que o botão da capa sai da tela e some quando outro botão verde
+   * Aparece depois que o cartão da secretaria, no fim da capa, sai da tela (antes disso cobriria
+   * a gravação) e some quando outro botão verde
    * ou o cartão de preço está à vista (um botão verde por tela, Brand Book), com o menu aberto, com o
    * aviso de cookies na tela ou no rodapé. */
   var barra = doc.getElementById('sticky-cta');
   var heroCta = doc.getElementById('cta-hero');
+  var fimCapa = doc.getElementById('total') || heroCta;
   var cartaoPreco = doc.querySelector('.preco');
   var verdesVisiveis = new Set();
   var rodapeVisivel = false;
@@ -435,7 +439,7 @@
   var barraLigada = false;
   function atualizarBarra() {
     if (!barra || !heroCta) return;
-    var passouCapa = heroCta.getBoundingClientRect().bottom < 0;
+    var passouCapa = heroCta.getBoundingClientRect().bottom < 0 && fimCapa.getBoundingClientRect().bottom < 64;
     var menuAberto = menu && menu.classList.contains('open');
     var on = passouCapa && verdesVisiveis.size === 0 && !rodapeVisivel && !precoVisivel && !menuAberto && !doc.getElementById('aviso-cookies');
     if (on === barraLigada) return;
