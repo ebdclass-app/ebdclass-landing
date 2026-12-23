@@ -193,9 +193,21 @@
     menu.classList.toggle('open', open);
     atualizarBarra();
   }
+  // O botão Voltar do celular fecha o menu, em vez de sair do site. A entrada do histórico
+  // entra ao abrir e sai ao fechar; no toque em um link do menu ela fica (o link já navega).
+  function fecharMenu() {
+    if (burger.getAttribute('aria-expanded') !== 'true') return;
+    setMenu(false);
+    if (history.state && history.state.menu) history.back();
+  }
   if (burger) {
-    burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
-    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    burger.addEventListener('click', function () {
+      if (burger.getAttribute('aria-expanded') === 'true') { fecharMenu(); return; }
+      setMenu(true);
+      history.pushState({ menu: 1 }, '');
+    });
+    w.addEventListener('popstate', function () { setMenu(false); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharMenu(); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   }
   function onScroll() { if (nav) nav.classList.toggle('scrolled', w.scrollY > 8); }
@@ -346,7 +358,13 @@
     mostrarFaixa(0);
   }
   var detalhe = doc.getElementById('planos-detalhe');
-  if (detalhe) detalhe.addEventListener('toggle', function () { if (detalhe.open) track('planos_detalhes', {}); });
+  if (detalhe) detalhe.addEventListener('toggle', function () {
+    if (!detalhe.open) return;
+    // A tabela abre abaixo da área visível: sem rolar até ela, parecia que nada aconteceu.
+    var calmo = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    detalhe.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+    track('planos_detalhes', {});
+  });
 
   /* ---------- FAQ ---------- */
   doc.querySelectorAll('.faq details').forEach(function (d) {
