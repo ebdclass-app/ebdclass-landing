@@ -10,7 +10,7 @@ Site de `ebdclass.com.br` (GitHub Pages, domínio em `CNAME`). HTML e CSS estát
 | `ajuda.html`, `termos.html`, `privacidade.html`, `exclusao-conta.html` | Páginas internas, no mesmo visual da principal |
 | `paginas.css`, `paginas.js` | Só o que as páginas internas têm a mais: a capa curta, o cartão do documento com o índice ao lado e o menu do celular. Carregue `paginas.css` depois de `landing.css` |
 | `img/` | Telas reais do app (WebP), o símbolo branco e a imagem de compartilhamento `og-ebdclass.jpg` |
-| `video/chamada.mp4` | Gravação real da chamada (10 s, sem som), a mesma do passo a passo do professor no app (`public/videos/professor/passo-1.mp4`), com a "Igreja Exemplo" |
+| `video/chamada.mp4` | Gravação real da chamada (15 s, sem som), com a bolinha que mostra onde tocar e a "Igreja Exemplo" |
 | `robots.txt`, `sitemap.xml` | SEO. Atualize o `lastmod` do `sitemap.xml` quando mudar uma página |
 | `llms.txt` | Resumo do produto para buscadores de IA (ChatGPT, Claude, Gemini, Perplexity). Confira preços e recursos quando mudar o plano |
 

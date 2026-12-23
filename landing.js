@@ -362,7 +362,7 @@
    * sozinho: a página mostra o total pronto e o botão. */
   var video = doc.getElementById('video-chamada');
   if (video) {
-    var SALVOU = 6.4; // segundo da gravação em que a chamada é salva
+    var SALVOU = 12.6; // segundo da gravação em que a chamada é salva
     var playBtn = video.parentNode.querySelector('.video-play');
     var total = doc.getElementById('total');
     var totalN = doc.getElementById('total-n');
