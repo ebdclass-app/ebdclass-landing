@@ -7,6 +7,7 @@ Site de `ebdclass.com.br` (GitHub Pages, domínio em `CNAME`). HTML e CSS estát
 | `index.html` | A landing page. Textos, seções e dados estruturados (JSON-LD) ficam aqui |
 | `landing.css` | Estilos da landing e a base das páginas internas (barra, botões, títulos, dúvidas, rodapé) |
 | `landing.js` | Menu mobile, alternância mensal/semestral/anual, a capa (vídeo da chamada e total da secretaria), seletor de preço, barra fixa do celular, aviso de cookies e rastreamento de cliques |
+| `sobre.html` | Quem criou o EBD Class: a foto e a história do fundador. Só se chega a ela pelo link "Quem criou" do rodapé; a página principal não fala dela, por decisão do dono |
 | `ajuda.html`, `termos.html`, `privacidade.html`, `exclusao-conta.html` | Páginas internas, no mesmo visual da principal |
 | `paginas.css`, `paginas.js` | Só o que as páginas internas têm a mais: a capa curta, o cartão do documento com o índice ao lado e o menu do celular. Carregue `paginas.css` depois de `landing.css` |
 | `img/` | Telas reais do app (WebP), o símbolo branco e a imagem de compartilhamento `og-ebdclass.jpg` |
@@ -33,7 +34,7 @@ Ao comparar `saida` e `section_view` com antes de 22/12/2026, lembre que as seç
 
 ### Páginas internas
 
-Usam a barra, o rodapé, os títulos em dois pesos e os cartões da principal, com uma capa Céu mais baixa e sem o livro (ele é só da capa principal e do convite final). A barra e o rodapé são repetidos em cada arquivo: mudou um link em `index.html`, mude nas quatro.
+Usam a barra, o rodapé, os títulos em dois pesos e os cartões da principal, com uma capa Céu mais baixa e sem o livro (ele é só da capa principal e do convite final). A barra e o rodapé são repetidos em cada arquivo: mudou um link em `index.html`, mude em todas.
 
 - **Termos, Privacidade e Exclusão de conta:** cada item é uma `<section id="...">` e tem um link no índice "Neste documento". Item novo entra nos dois lugares. O `id="cookies"` da Privacidade é usado pelo aviso de cookies e pelo app: não mude.
 - **Mudou o texto dos Termos ou da Privacidade?** Atualize a data na capa e no fim do documento e `TERMOS_VERSAO` no app. Mudança só de visual não mexe na data.

@@ -60,6 +60,19 @@
   .ajuda h2{padding-top:12px}
 }
 
+/* ---------- Sobre: foto de um lado, história do outro ---------- */
+.sobre{position:relative;margin-top:-64px}
+.sobre-in{display:grid;gap:26px}
+.sobre-in>*{max-width:none}
+.sobre .abre+p{margin-top:18px}
+.sobre figure{display:grid;gap:16px;align-content:start}
+.sobre figure img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 0;border-radius:18px;background:var(--ice)}
+.sobre figcaption{line-height:1.45;color:var(--muted)}
+.sobre figcaption b{display:block;font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-.02em;color:var(--blue)}
+.doc .sobre-frase{margin-top:26px;padding-top:26px;border-top:1px solid var(--line);font-size:clamp(20px,18px + .6vw,25px);font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--blue);text-wrap:balance}
+@media(min-width:760px){.sobre-in{grid-template-columns:240px minmax(0,1fr);gap:36px}.sobre figure img{aspect-ratio:4/5}}
+@media(min-width:1000px){.sobre{margin-top:-84px}.sobre-in{grid-template-columns:320px minmax(0,1fr);gap:60px}}
+
 /* ---------- Fale com a gente ---------- */
 .fale{display:grid;gap:22px;justify-items:start;margin:clamp(40px,6vw,72px) auto clamp(56px,8vw,104px);padding:32px 26px;border-radius:24px;color:#fff;background:linear-gradient(180deg,#092F7D,#061B4D)}
 .fale h2{font-size:clamp(24px,21px + 1vw,32px);font-weight:800;line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
