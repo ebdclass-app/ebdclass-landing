@@ -118,7 +118,7 @@
       'É opcional: o sistema funciona igual sem eles. <a href="privacidade.html#cookies">Saiba mais</a></p>' +
       '<div class="cookie-btns">' +
       '<button type="button" class="btn btn-outline btn-sm" data-escolha="nao">Prefiro não</button>' +
-      '<button type="button" class="btn btn-primary btn-sm" data-escolha="sim">OK, aceito</button>' +
+      '<button type="button" class="btn btn-outline btn-sm" data-escolha="sim">OK, aceito</button>' +
       '</div>';
     box.addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-escolha]');
@@ -127,7 +127,6 @@
       var v = b.getAttribute('data-escolha');
       gravarEscolha(v);
       box.remove();
-      atualizarBarra();
       if (v === 'sim') {
         if (typeof w.fbq !== 'function') carregarPixel();
       } else if (anterior === 'sim' || typeof w.fbq === 'function') {
@@ -137,7 +136,6 @@
       }
     });
     doc.body.appendChild(box);
-    atualizarBarra();
   }
 
   // Quem chega do anúncio vê a capa inteira primeiro: o aviso só aparece quando a capa
@@ -445,8 +443,8 @@
   /* ---------- Barra fixa do celular ----------
    * Aparece depois que o cartão da secretaria, no fim da capa, sai da tela (antes disso cobriria
    * a gravação) e some quando outro botão verde
-   * ou o cartão de preço está à vista (um botão verde por tela, Brand Book), com o menu aberto, com o
-   * aviso de cookies na tela ou no rodapé. */
+   * ou o cartão de preço está à vista (um botão verde por tela, Brand Book), com o menu aberto ou no
+   * rodapé. Com o aviso de cookies na tela, ele sobe para cima da barra (.barra-ligada no CSS). */
   var barra = doc.getElementById('sticky-cta');
   var heroCta = doc.getElementById('cta-hero');
   var fimCapa = doc.getElementById('total') || heroCta;
@@ -459,10 +457,11 @@
     if (!barra || !heroCta) return;
     var passouCapa = heroCta.getBoundingClientRect().bottom < 0 && fimCapa.getBoundingClientRect().bottom < 64;
     var menuAberto = menu && menu.classList.contains('open');
-    var on = passouCapa && verdesVisiveis.size === 0 && !rodapeVisivel && !precoVisivel && !menuAberto && !doc.getElementById('aviso-cookies');
+    var on = passouCapa && verdesVisiveis.size === 0 && !rodapeVisivel && !precoVisivel && !menuAberto;
     if (on === barraLigada) return;
     barraLigada = on;
     barra.classList.toggle('on', on);
+    doc.documentElement.classList.toggle('barra-ligada', on);
     barra.inert = !on;
     barra.setAttribute('aria-hidden', on ? 'false' : 'true');
   }
