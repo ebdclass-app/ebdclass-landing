@@ -45,6 +45,7 @@ O EBD Class foi criado por Samuel Soares Sousa, secretário de campo da Igreja E
 - [Entrar no sistema](https://app.ebdclass.com.br/login)
 - [Criar conta (teste grátis de 4 domingos)](https://app.ebdclass.com.br/cadastro)
 - [Central de ajuda](https://ebdclass.com.br/ajuda.html): perguntas frequentes e passo a passo
+- [Primeiro acesso](https://ebdclass.com.br/primeiro-acesso.html): do cadastro da igreja à primeira chamada, para o secretário e o professor
 - [Aplicativo para Android na Google Play](https://play.google.com/store/apps/details?id=br.com.ebdclass.app)
 - [Instagram](https://www.instagram.com/ebdclass.app/)
 - [Facebook](https://www.facebook.com/ebdclass)

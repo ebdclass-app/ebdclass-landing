@@ -8,7 +8,7 @@ Site de `ebdclass.com.br` (GitHub Pages, domínio em `CNAME`). HTML e CSS estát
 | `landing.css` | Estilos da landing e a base das páginas internas (barra, botões, títulos, dúvidas, rodapé) |
 | `landing.js` | Menu mobile, alternância mensal/semestral/anual, a capa (vídeo da chamada e total da secretaria), seletor de preço, barra fixa do celular, aviso de cookies e rastreamento de cliques |
 | `sobre.html` | Quem criou o EBD Class: a foto e a história do fundador. Só se chega a ela pelo link "Quem criou" do rodapé; a página principal não fala dela, por decisão do dono |
-| `ajuda.html`, `termos.html`, `privacidade.html`, `exclusao-conta.html` | Páginas internas, no mesmo visual da principal |
+| `ajuda.html`, `primeiro-acesso.html`, `termos.html`, `privacidade.html`, `exclusao-conta.html` | Páginas internas, no mesmo visual da principal |
 | `paginas.css`, `paginas.js` | Só o que as páginas internas têm a mais: a capa curta, o cartão do documento com o índice ao lado e o menu do celular. Carregue `paginas.css` depois de `landing.css` |
 | `img/` | Telas reais do app (WebP), o símbolo branco e a imagem de compartilhamento `og-ebdclass.jpg` |
 | `video/chamada.mp4` | Gravação real da chamada (15 s, sem som), com a bolinha que mostra onde tocar e a "Igreja Exemplo" |
